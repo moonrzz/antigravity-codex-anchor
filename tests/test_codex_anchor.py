@@ -87,6 +87,58 @@ class TestCodexAnchor(unittest.TestCase):
             )
             self.assertEqual(out, {})
 
+    def test_10_utf8_stdin_chinese_paths_no_mojibake(self) -> None:
+        self._append([
+            {
+                "step_index": 0,
+                "source": "USER_EXPLICIT",
+                "type": "USER_INPUT",
+                "content": "<USER_REQUEST>\n更新中文路径模块。\n</USER_REQUEST>",
+            }
+        ])
+        env = os.environ.copy()
+        env["CODEX_ANCHOR_STATE_DIR"] = str(self.state_dir)
+        env["PYTHONUTF8"] = "0"
+
+        cn_path = r"E:\workspace\配置\主模块.py"
+        raw_post = json.dumps(
+            {
+                "hookEventName": "PostToolUse",
+                "conversationId": self.conv_id,
+                "transcriptPath": str(self.transcript),
+                "toolCall": {"id": "cn-1", "name": "write_file", "args": {"Path": cn_path}},
+            },
+            ensure_ascii=False,
+        ).encode("utf-8")
+        proc1 = subprocess.run(
+            [sys.executable, str(HOOK_SCRIPT)],
+            input=raw_post,
+            capture_output=True,
+            env=env,
+            check=True,
+        )
+        self.assertEqual(json.loads(proc1.stdout.decode("utf-8").strip()), {})
+
+        self._append([{"step_index": 12, "source": "SYSTEM", "type": "CHECKPOINT", "status": "DONE", "content": "sum"}])
+        raw_pre = json.dumps(
+            {
+                "hookEventName": "PreInvocation",
+                "conversationId": self.conv_id,
+                "transcriptPath": str(self.transcript),
+            },
+            ensure_ascii=False,
+        ).encode("utf-8")
+        proc2 = subprocess.run(
+            [sys.executable, str(HOOK_SCRIPT)],
+            input=raw_pre,
+            capture_output=True,
+            env=env,
+            check=True,
+        )
+        out2 = json.loads(proc2.stdout.decode("utf-8").strip())
+        msg2 = out2["injectSteps"][0]["systemMessage"]["systemMessage"]
+        self.assertIn(cn_path, msg2)
+
         self._append([{"step_index": 5, "type": "CHECKPOINT", "status": "DONE", "content": "sum"}])
         out = run_hook(
             {
@@ -123,10 +175,13 @@ class TestCodexAnchor(unittest.TestCase):
             self.state_dir,
         )
         sm = out1["injectSteps"][0]["systemMessage"]
+        self.assertNotIn("terminationBehavior", out1)
+        self.assertNotIn("metadata", sm)
         self.assertIn("Never touch db/migrations.", sm["systemMessage"])
         self.assertNotIn("INTERNAL_BOILERPLATE", sm["systemMessage"])
         self.assertIn("constraints_ledger.md", sm["systemMessage"])
-        self.assertIn("CHECKPOINT@#10", sm["metadata"]["user_markdown"])
+        self.assertIn("CHECKPOINT@#10", sm["systemMessage"])
+        self.assertIn("⚓", sm["systemMessage"])
 
         # Immediate repeat at same CHECKPOINT must emit {}
         out2 = run_hook(
@@ -290,6 +345,58 @@ class TestCodexAnchor(unittest.TestCase):
             self.state_dir,
         )
         self.assertEqual(out, {})
+
+    def test_10_utf8_stdin_chinese_paths_no_mojibake(self) -> None:
+        self._append([
+            {
+                "step_index": 0,
+                "source": "USER_EXPLICIT",
+                "type": "USER_INPUT",
+                "content": "<USER_REQUEST>\n更新中文路径模块。\n</USER_REQUEST>",
+            }
+        ])
+        env = os.environ.copy()
+        env["CODEX_ANCHOR_STATE_DIR"] = str(self.state_dir)
+        env["PYTHONUTF8"] = "0"
+
+        cn_path = r"E:\workspace\配置\主模块.py"
+        raw_post = json.dumps(
+            {
+                "hookEventName": "PostToolUse",
+                "conversationId": self.conv_id,
+                "transcriptPath": str(self.transcript),
+                "toolCall": {"id": "cn-1", "name": "write_file", "args": {"Path": cn_path}},
+            },
+            ensure_ascii=False,
+        ).encode("utf-8")
+        proc1 = subprocess.run(
+            [sys.executable, str(HOOK_SCRIPT)],
+            input=raw_post,
+            capture_output=True,
+            env=env,
+            check=True,
+        )
+        self.assertEqual(json.loads(proc1.stdout.decode("utf-8").strip()), {})
+
+        self._append([{"step_index": 12, "source": "SYSTEM", "type": "CHECKPOINT", "status": "DONE", "content": "sum"}])
+        raw_pre = json.dumps(
+            {
+                "hookEventName": "PreInvocation",
+                "conversationId": self.conv_id,
+                "transcriptPath": str(self.transcript),
+            },
+            ensure_ascii=False,
+        ).encode("utf-8")
+        proc2 = subprocess.run(
+            [sys.executable, str(HOOK_SCRIPT)],
+            input=raw_pre,
+            capture_output=True,
+            env=env,
+            check=True,
+        )
+        out2 = json.loads(proc2.stdout.decode("utf-8").strip())
+        msg2 = out2["injectSteps"][0]["systemMessage"]["systemMessage"]
+        self.assertIn(cn_path, msg2)
 
 
 if __name__ == "__main__":

@@ -328,8 +328,15 @@ def _build_anchor_message(
     pinned_constraints: list[str],
     modified_files: list[str],
     artifacts: list[str],
-) -> tuple[str, str]:
+) -> str:
+    user_notice = (
+        f"> ⚓ **Codex-Style 上下文锚定已触发**：检测到压缩 (`CHECKPOINT@#{cp_step}`)，"
+        f"已自动回注本会话 **{len(kept_prompts)}/{total_prompts} 条历史用户需求原文**、"
+        f"**{len(pinned_constraints)} 条硬约束**、**{len(modified_files)} 个修改文件**。"
+    )
     lines = [
+        user_notice,
+        "",
         f"[CODEX-STYLE POST-COMPACTION CONTEXT ANCHOR | checkpoint_step={cp_step}]",
         "Context compaction occurred. Treat the verbatim user requirements and constraints below as authoritative over compressed summary prose.",
     ]
@@ -357,15 +364,12 @@ def _build_anchor_message(
         lines.append("\n## Active Session Artifacts (Read if Detailed Plan/Ledger Needed)")
         lines.extend(f"- {ap}" for ap in artifacts)
 
-    user_notice = (
-        f"> ⚓ **Codex-Style 上下文锚定已触发**：检测到压缩 (`CHECKPOINT@#{cp_step}`)，"
-        f"已自动回注本会话 **{len(kept_prompts)}/{total_prompts} 条历史用户需求原文**、"
-        f"**{len(pinned_constraints)} 条硬约束**、**{len(modified_files)} 个修改文件**。"
-    )
-    return "\n".join(lines), user_notice
+    return "\n".join(lines)
 
 
 def main() -> int:
+    if hasattr(sys.stdin, "reconfigure"):
+        sys.stdin.reconfigure(encoding="utf-8", errors="replace")
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
 
@@ -423,7 +427,7 @@ def main() -> int:
             _emit({})
             return 0
 
-        anchor_text, user_notice = _build_anchor_message(
+        anchor_text = _build_anchor_message(
             cp_step=cp_step,
             total_prompts=len(prompts),
             kept_prompts=kept_prompts,
@@ -437,13 +441,9 @@ def main() -> int:
                     {
                         "systemMessage": {
                             "systemMessage": anchor_text,
-                            "metadata": {
-                                "user_markdown": user_notice,
-                            },
                         }
                     }
-                ],
-                "terminationBehavior": "",
+                ]
             }
         )
         return 0

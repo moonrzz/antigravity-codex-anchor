@@ -80,7 +80,7 @@
    - 解析全量 `USER_INPUT` 记录，若遇到带 `"content"` 截断标记的条目会自动读取同目录 `transcript_full.jsonl` 补全原文，并剥离 `<ADDITIONAL_METADATA>` 模版噪音。
    - 强制置顶 **Turn #1 原始需求**，其余预算按从新到旧保留最多 `48,000` 字符 / `60` 轮对话原文，并跨全量轮次提取含“必须 / 禁止 / 不要 / 只能 / must / never”等关键词的硬约束条目。
 4. **单次近因回注 + 全局配套规则**：
-   - 通过 `injectSteps[0].systemMessage` 在压缩后第一时间一次性回注全部锚定信息（同时用 `metadata.user_markdown` 在前端渲染一行状态提示），配合轻量级全局规则 [`rules/codex-context-anchor.md`](rules/codex-context-anchor.md) 确保模型优先服从原文约束并在需要代码细节时主动 `read_file`。
+   - 通过极简 `injectSteps[0].systemMessage.systemMessage` 在压缩后第一时间一次性回注全部锚定信息（首行附带简洁 `⚓` 状态摘要），配合轻量级全局规则 [`rules/codex-context-anchor.md`](rules/codex-context-anchor.md) 确保模型优先服从原文约束并在需要代码细节时主动 `read_file`。
 
 ---
 

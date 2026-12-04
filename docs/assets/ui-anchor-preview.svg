@@ -28,7 +28,7 @@
     <text x="38" y="85" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#93c5fd">USER</text>
     <text x="38" y="103" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#e2e8f0">Continue implementing phase 3 without breaking v2 API.</text>
 
-    <!-- Inline user_markdown quote -->
+    <!-- Inline anchor summary header -->
     <rect x="24" y="134" width="412" height="76" rx="8" fill="#091f24" stroke="#1e293b"/>
     <rect x="24" y="134" width="4" height="76" rx="2" fill="#38bdf8"/>
     <text x="40" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#7dd3fc">⚓ Codex-Style Context Anchor Triggered</text>

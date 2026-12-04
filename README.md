@@ -80,7 +80,7 @@ By contrast, **Google Antigravity** keeps `GEMINI.md` / `AGENTS.md` / `always_on
    - Extracts all explicit `USER_INPUT` turns from `transcript.jsonl`, automatically resolving sibling `transcript_full.jsonl` whenever `truncated_fields` includes `"content"`, and strips `<ADDITIONAL_METADATA>` boilerplate.
    - Pins **Turn #1** unconditionally, fills remaining budget newest-first up to `48,000` chars / `60` turns, and scans *all* turns for bilingual hard-constraint lines (`must`, `never`, `do not`, `必须`, `禁止`, `不要`, `只能`, etc.).
 4. **One-Shot Recency Injection + Global Rule**:
-   - Emits `injectSteps[0].systemMessage` once per compaction (with an inline `metadata.user_markdown` banner for visibility), paired with the lightweight `always_on` rule [`rules/codex-context-anchor.md`](rules/codex-context-anchor.md).
+   - Emits the minimal `injectSteps[0].systemMessage.systemMessage` payload once per compaction (starting with a concise `⚓` summary header), paired with the lightweight `always_on` rule [`rules/codex-context-anchor.md`](rules/codex-context-anchor.md).
 
 ---
 
