@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Antigravity Codex Anchor Banner">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="55%" stop-color="#111b33"/>
+      <stop offset="100%" stop-color="#0d2238"/>
+    </linearGradient>
+    <radialGradient id="glow-cyan" cx="0.78" cy="0.45" r="0.46">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-emerald" cx="0.18" cy="0.24" r="0.48">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="title-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="55%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="bridge-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94a3b8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="320" rx="20" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1200" height="320" rx="20" fill="url(#grid)"/>
+  <rect x="0" y="0" width="1200" height="320" rx="20" fill="url(#glow-cyan)"/>
+  <rect x="0" y="0" width="1200" height="320" rx="20" fill="url(#glow-emerald)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="19" fill="none" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Left Typography -->
+  <g transform="translate(54, 54)">
+    <rect x="0" y="0" width="276" height="28" rx="14" fill="#172033" stroke="#334155"/>
+    <circle cx="16" cy="14" r="4" fill="#34d399"/>
+    <text x="28" y="18.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#cbd5e1" letter-spacing="0.6">ZERO-FRICTION · POST-COMPACTION ANCHOR</text>
+
+    <text x="0" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="44" font-weight="800" fill="#f8fafc" letter-spacing="-0.8">Antigravity <tspan fill="url(#title-grad)">Codex Anchor</tspan></text>
+    <text x="0" y="122" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17.5" fill="#94a3b8">Codex-style verbatim context &amp; constraint retention for Google Antigravity</text>
+
+    <g transform="translate(0, 158)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">
+      <rect x="0" y="0" width="142" height="30" rx="8" fill="#0f2942" stroke="#38bdf8" stroke-opacity="0.45"/>
+      <text x="71" y="19" text-anchor="middle" fill="#7dd3fc">Verbatim Carryover</text>
+
+      <rect x="154" y="0" width="152" height="30" rx="8" fill="#1e1b4b" stroke="#818cf8" stroke-opacity="0.45"/>
+      <text x="230" y="19" text-anchor="middle" fill="#c7d2fe">Zero KV-Cache Bust</text>
+
+      <rect x="318" y="0" width="152" height="30" rx="8" fill="#064e3b" stroke="#34d399" stroke-opacity="0.45"/>
+      <text x="394" y="19" text-anchor="middle" fill="#6ee7b7">One-Shot CHECKPOINT</text>
+
+      <rect x="482" y="0" width="114" height="30" rx="8" fill="#27200a" stroke="#fbbf24" stroke-opacity="0.45"/>
+      <text x="539" y="19" text-anchor="middle" fill="#fde68a">Stdlib Python</text>
+    </g>
+  </g>
+
+  <!-- Right Side Geometric Anchor & Compaction Bridge -->
+  <g transform="translate(760, 42)">
+    <!-- Outer diagram frame -->
+    <rect x="0" y="0" width="388" height="236" rx="16" fill="#0d1526" fill-opacity="0.88" stroke="#283548" stroke-width="1.2"/>
+
+    <!-- Left Pre-Compaction Stack -->
+    <text x="24" y="28" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#64748b">PRE-COMPACTION LOG</text>
+    <rect x="22" y="40" width="118" height="34" rx="7" fill="#102a43" stroke="#38bdf8" stroke-width="1.3"/>
+    <text x="81" y="61" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#bae6fd">Turn #1 · Pinned</text>
+
+    <rect x="22" y="84" width="118" height="34" rx="7" fill="#1c1938" stroke="#818cf8" stroke-width="1.2"/>
+    <text x="81" y="105" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#c7d2fe">Hard Constraints</text>
+
+    <rect x="22" y="128" width="118" height="34" rx="7" fill="#172033" stroke="#334155"/>
+    <text x="81" y="149" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#94a3b8">Turns #2..#N</text>
+
+    <rect x="22" y="172" width="118" height="34" rx="7" fill="#142923" stroke="#34d399" stroke-opacity="0.6"/>
+    <text x="81" y="193" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#6ee7b7">Modified Files</text>
+
+    <!-- Center CHECKPOINT Barrier -->
+    <line x1="194" y1="36" x2="194" y2="210" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect x="150" y="102" width="88" height="30" rx="15" fill="#2a1f08" stroke="#fbbf24" stroke-width="1.4"/>
+    <text x="194" y="121" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#fde68a">CHECKPOINT</text>
+
+    <!-- Anchor Bridge Curves -->
+    <path d="M 140 57 C 175 57, 212 72, 246 72" fill="none" stroke="url(#bridge-grad)" stroke-width="2.2" marker-end="url(#arrow-cyan)"/>
+    <path d="M 140 101 C 175 101, 212 115, 246 115" fill="none" stroke="url(#bridge-grad)" stroke-width="2.2" marker-end="url(#arrow-cyan)"/>
+    <path d="M 140 189 C 185 189, 210 162, 246 162" fill="none" stroke="url(#bridge-grad)" stroke-width="2" marker-end="url(#arrow-cyan)"/>
+
+    <!-- Right Restored Window -->
+    <text x="252" y="28" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#34d399">ACTIVE WINDOW</text>
+    <rect x="250" y="42" width="118" height="164" rx="10" fill="#091f24" stroke="#34d399" stroke-width="1.5"/>
+
+    <!-- Minimal anchor emblem -->
+    <circle cx="309" cy="64" r="9" fill="none" stroke="#38bdf8" stroke-width="2"/>
+    <line x1="309" y1="73" x2="309" y2="90" stroke="#38bdf8" stroke-width="2"/>
+    <line x1="300" y1="79" x2="318" y2="79" stroke="#38bdf8" stroke-width="2"/>
+    <path d="M 297 86 Q 309 98 321 86" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+
+    <text x="309" y="116" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#f8fafc">One-Shot Anchor</text>
+    <text x="309" y="136" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#7dd3fc">Turn #1 + Constraints</text>
+    <text x="309" y="154" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#6ee7b7">48k Verbatim Carryover</text>
+    <text x="309" y="172" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#c7d2fe">Files &amp; Artifacts</text>
+    <rect x="266" y="182" width="86" height="16" rx="4" fill="#064e3b"/>
+    <text x="309" y="193" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#a7f3d0">RECENCY PINNED</text>
+  </g>
+</svg>
